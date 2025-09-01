@@ -1,0 +1,69 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 1002vh;
+}
+
+#controls-container {
+    position: fixed; /* Fija los controles en la pantalla */
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%); /* Centra el contenedor */
+    display: flex;
+    gap: 50px; /* Espacio entre los grupos de botones */
+    z-index: 10; /* Asegura que estén por encima del canvas */
+    user-select: none; /* Evita que se seleccione el texto del botón */
+}
+
+.control-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+#controls-container button {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    touch-action: manipulation; /* Mejora la respuesta táctil en móviles */
+}
+
+/* Posicionamiento específico para el D-Pad */
+#pitch-up { grid-column: 2; grid-row: 1; }
+#roll-left { grid-column: 1; grid-row: 2; }
+#pitch-down { grid-column: 2; grid-row: 2; }
+#roll-right { grid-column: 3; grid-row: 2; }
+
+
+#controls-container {
+    display: none;
+}
+
+/* Esta regla se activa SOLO cuando el ancho de la pantalla 
+  es de 768px o menos (el tamaño típico de tablets y móviles).
+*/
+@media (max-width: 768px) {
+    #controls-container {
+        /* Volvemos a mostrar los controles con el estilo que ya tenías */
+        display: flex; 
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        gap: 50px;
+        z-index: 10;
+        user-select: none;
+    }
+}
