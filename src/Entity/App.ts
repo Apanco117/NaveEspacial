@@ -11,7 +11,7 @@ export default class App{
     private readonly render = new WebGLRenderer({ canvas: this.canvas, antialias: true});
     private readonly camera = new PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     private readonly inputController = new InputController();
-    private readonly spaceShip = new SpaceShip(this.scene, this.inputController, 0.2);
+    private readonly spaceShip = new SpaceShip(this.scene, this.inputController);
     private readonly cameraController = new CameraController( this.camera, this.spaceShip );
 
     constructor(){
