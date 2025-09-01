@@ -11,7 +11,7 @@ export default class SpaceShip{
     protected readonly speed = 1;
     protected readonly rotationSpeed = 0.03;
 
-    constructor( private scene : Scene, private readonly inputController : InputController, private readonly scale : number ){
+    constructor( private scene : Scene, private readonly inputController : InputController){
 
     }
 
